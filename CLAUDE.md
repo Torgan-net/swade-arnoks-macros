@@ -4,7 +4,7 @@ Module Foundry VTT **v14** pour le système **SWADE 6.x**, qui réunit les macro
 
 - Identifiant : `swade-arnoks-macros` · titre : SWADE Arnok's Macros · alias global : `SAM`.
 - Dépôt : `Torgan-net/swade-arnoks-macros`. Sources d'origine des macros : `Torgan-net/monde-foundry`, dossier `Macros/V14`.
-- Version courante : voir `module.json` (0.12.1 à la rédaction de ce fichier).
+- Version courante : voir `module.json` (0.12.4 à la rédaction de ce fichier).
 - **Langue de travail : français, vouvoiement.** Terminologie VF officielle de SWADE.
 
 ## Comment les macros sont appelées

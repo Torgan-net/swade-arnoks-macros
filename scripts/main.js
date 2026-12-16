@@ -1,7 +1,7 @@
 import { ID } from "./constants.js";
 import { createApi } from "./api.js";
 import { startCompteur } from "./services/compteur.js";
-import { initCombatDeMasse } from "./services/combat-de-masse.js";
+import { registerCombatSocket, initCombatDeMasse } from "./services/combat-de-masse.js";
 import { autoInstall } from "./services/auto-install.js";
 
 Hooks.once("init", () => {
@@ -12,9 +12,10 @@ Hooks.once("init", () => {
 });
 
 // Les relais socket du combat de masse doivent exister chez tous les clients dès le chargement.
-Hooks.once("socketlib.ready", initCombatDeMasse);
+Hooks.once("socketlib.ready", registerCombatSocket);
 
 Hooks.once("ready", () => {
+  initCombatDeMasse();
   // Deux compteurs actifs se marcheraient dessus (même fenêtre, mêmes données).
   if (game.modules.get("swrc-compteur-rounds")?.active) {
     ui.notifications.warn("SAM : désactive le module swrc-compteur-rounds, remplacé par SAM.");

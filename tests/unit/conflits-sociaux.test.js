@@ -32,19 +32,26 @@ test("résultat final par tranche d'influence", () => {
 test("service : un round sans jeton → intro, round, récapitulatif, résultat", async () => {
   installStubs();
   const messages = [];
+  let dialogContent = "";
   const mk = (name, total, firsts) => ({
     name, type: "character", system: { bennies: { value: 0 } },
     items: [{ type: "skill", name: "Persuasion", system: { swid: "persuasion" }, roll: async () => roll(total, ...firsts) }],
     rollAttribute: async () => roll(total, ...firsts)
   });
   const pj = mk("Ana", 9, [5, 4]), pnj = mk("Gob", 5, [3, 2]);
-  globalThis.canvas = { tokens: { controlled: [{ actor: pj }] } };
-  game.user.targets = new Set([{ actor: pnj }]);
+  globalThis.canvas = { tokens: { controlled: [{ name: "Ana la Rouge", actor: pj }] } };
+  game.user.targets = new Set([{ name: "Gobelin <b>", actor: pnj }]);
   game.user.getFlag = () => 0;
   globalThis.ChatMessage = { create: async (d) => messages.push(d), getSpeaker: () => ({}) };
-  globalThis.foundry = { applications: { api: { DialogV2: { wait: async () => ({ skillPJ: "persuasion", skillPNJ: "persuasion", mode: "attribute", rounds: 1 }) } } } };
+  globalThis.foundry = { applications: { api: { DialogV2: { wait: async (cfg) => { dialogContent = cfg.content; return { skillPJ: "persuasion", skillPNJ: "persuasion", mode: "attribute", rounds: 1 }; } } } } };
   const { conflitsSociaux } = await import("../../scripts/services/conflits-sociaux.js");
   await conflitsSociaux();
+  assert.match(dialogContent, /Compétence \(Ana la Rouge\)/);
+  assert.match(dialogContent, /Compétence \(Gobelin &lt;b&gt;\)/);
+  assert.doesNotMatch(dialogContent, /du PJ|du PNJ/);
+  // Chaque libellé reste sur une seule ligne.
+  assert.equal((dialogContent.match(/<label [^>]*white-space:nowrap/g) ?? []).length, 4);
+  assert.equal(dialogContent.match(/<label>/g), null);
   assert.equal(messages.length, 4);
   assert.match(messages[1].content, /Influence :<\/strong> 2/);
   assert.match(messages[3].content, /1–3 — Succès limité/);

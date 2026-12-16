@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.12.4 — 16/12/2026
+- `conflits-sociaux` : libellés de la boîte de dialogue sur une seule ligne (retour à la ligne interdit, fenêtre élargie à 480 px).
+
+## 0.12.3 — 16/12/2026
+- `conflits-sociaux` : la boîte de dialogue affiche le nom du jeton sélectionné et celui du jeton ciblé (« Compétence (Ana) ») au lieu de « PJ » et « PNJ ».
+
+## 0.12.2 — 16/12/2026
+- `combat-de-masse` : correction du message « socketlib requis » alors que socketlib est actif. Le moteur se construisait au hook `socketlib.ready` (pendant `init`, avant que `game.user` existe) et échouait en silence. Le canal socketlib est désormais réservé à `socketlib.ready`, le moteur se construit à `ready` (ou à la première ouverture), et une erreur d'initialisation est écrite dans la console (préfixe « SAM | »).
+
 ## 0.12.1 — 16/12/2026
 - `voyage` : libellés de la boîte de dialogue sur une seule ligne (« Distance : », fin du retour à la ligne avant les deux-points).
 

@@ -20,11 +20,26 @@ function fakeFoundry() {
 
 test("moteur : relais socket, réglage d'état, hooks de rafraîchissement, ouverture", async () => {
   const env = fakeFoundry();
-  const { initCombatDeMasse, combatDeMasse } = await import("../../scripts/services/combat-de-masse.js");
+  const { registerCombatSocket, initCombatDeMasse, combatDeMasse } = await import("../../scripts/services/combat-de-masse.js");
+  // Au hook `socketlib.ready` (init), game.user n'existe pas encore : rien ne doit y toucher.
+  const user = game.user;
+  game.user = undefined;
+  registerCombatSocket();
+  assert.deepEqual(env.registered, []);
+  game.user = user;
+  // Au hook `ready`, le moteur se construit et enregistre ses relais.
   initCombatDeMasse();
   assert.deepEqual(env.registered, ["mc_applyPatch", "mc_requestRoll", "mc_spendBennyAndReroll", "mc_ping", "mc_openView"]);
   assert.ok(env.settings.has("swade-arnoks-macros.state"));
   assert.deepEqual(env.hooks, ["updateSetting", "createSetting"]);
   await combatDeMasse();
   assert.deepEqual(env.rendered, [[{ force: true }]]);
+});
+
+test("sans socketlib : message d'erreur explicite, pas d'exception", async () => {
+  fakeFoundry();
+  delete globalThis.socketlib;
+  const mod = await import("../../scripts/services/combat-de-masse.js?nosocket");
+  await mod.combatDeMasse();
+  assert.match(game.__lastError ?? "socketlib", /socketlib/);
 });

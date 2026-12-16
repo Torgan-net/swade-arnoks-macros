@@ -8,14 +8,34 @@ import { nativeDom } from "./dom.js";
 import { defaultState, addLog, snapshotRoundStartMarkers, queueMoraleFor, setEnded, checkAnnihilation, createPatchers } from "../rules/combat-de-masse.js";
 
 let engine = null;
+let mcSocket = null;
 
-/** Appelé au hook `socketlib.ready` (donc seulement si socketlib est actif). */
+/** Hook `socketlib.ready` (lancé pendant `init`, game.user n'existe pas encore) : on ne fait que réserver le canal. */
+export function registerCombatSocket() {
+  mcSocket = socketlib.registerModule(ID);
+}
+
+/** Hook `ready` : construit le moteur et enregistre les relais. Sans effet si socketlib est absent. */
 export function initCombatDeMasse() {
-  engine = createEngine(socketlib.registerModule(ID));
+  if (engine) return engine;
+  if (!mcSocket && globalThis.socketlib) registerCombatSocket();
+  if (!mcSocket) return null;
+  try {
+    engine = createEngine(mcSocket);
+  } catch (err) {
+    console.error("SAM | combat de masse : échec d'initialisation", err);
+  }
+  return engine;
 }
 
 export async function combatDeMasse() {
-  if (!engine) return ui.notifications.error("Combats de masse : le module socketlib est requis. Activez-le puis rechargez la page.");
+  initCombatDeMasse();
+  if (!engine) {
+    const msg = globalThis.socketlib
+      ? "Combats de masse : initialisation impossible (voir la console, préfixe « SAM | »)."
+      : "Combats de masse : le module socketlib est requis. Activez-le puis rechargez la page.";
+    return ui.notifications.error(msg);
+  }
   engine.open();
 }
 

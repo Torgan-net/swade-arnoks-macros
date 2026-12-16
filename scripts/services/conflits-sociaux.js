@@ -76,17 +76,21 @@ async function chooseBennySource(title, description, sources) {
 const roundBox = (html) => `<div style="border:1px solid #444;border-radius:10px;padding:10px;margin:8px 0;background:rgba(0,0,0,0.03);">${html}</div>`;
 const separator = `<hr style="border:0;border-top:1px solid #555;margin:8px 0;">`;
 
-async function ask() {
+const LBL = `style="white-space:nowrap;flex:0 0 auto;margin-right:0.75em"`;
+const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+async function ask(pjName, pnjName) {
   const { DialogV2 } = foundry.applications.api;
   const options = SKILLS.map((s) => `<option value="${s.id}">${s.label}</option>`).join("");
   return DialogV2.wait({
     window: { title: "Conflit social" },
+    position: { width: 480 },
     content: `
-      <div class="form-group"><label>Compétence du PJ</label><select name="skillPJ">${options}</select></div>
-      <div class="form-group"><label>Mode de résistance</label>
+      <div class="form-group"><label ${LBL}>Compétence (${esc(pjName)})</label><select name="skillPJ">${options}</select></div>
+      <div class="form-group"><label ${LBL}>Mode de résistance</label>
         <select name="mode"><option value="attribute" selected>Attribut (défaut)</option><option value="active">Opposition active</option></select></div>
-      <div class="form-group"><label>Compétence du PNJ</label><select name="skillPNJ">${options}</select></div>
-      <div class="form-group"><label>Rounds</label><input type="number" name="rounds" value="3" min="1"></div>`,
+      <div class="form-group"><label ${LBL}>Compétence (${esc(pnjName)})</label><select name="skillPNJ">${options}</select></div>
+      <div class="form-group"><label ${LBL}>Rounds</label><input type="number" name="rounds" value="3" min="1"></div>`,
     buttons: [
       {
         action: "start", label: "Démarrer", default: true,
@@ -105,10 +109,11 @@ export async function conflitsSociaux() {
   if (canvas.tokens.controlled.length !== 1) return ui.notifications.warn("Sélectionne un PJ.");
   if (game.user.targets.size !== 1) return ui.notifications.warn("Cible un PNJ.");
 
-  const actor = canvas.tokens.controlled[0].actor;
-  const target = [...game.user.targets][0].actor;
+  const pjToken = canvas.tokens.controlled[0], pnjToken = [...game.user.targets][0];
+  const actor = pjToken.actor;
+  const target = pnjToken.actor;
 
-  const answer = await ask();
+  const answer = await ask(pjToken.name ?? actor.name, pnjToken.name ?? target.name);
   if (!answer) return;
   const { skillPJ, skillPNJ, mode, rounds } = answer;
   const attr = SKILLS.find((s) => s.id === skillPJ).attribute;
