@@ -35,7 +35,7 @@ Au hook `ready`, seul le MJ actif lance `autoInstall()` : il crée ou met à jou
 | `conflits-sociaux` | Conflit social | oui |
 | `combat-de-masse` | Combats de masse (socketlib recommandé, état dans le réglage monde `swade-arnoks-macros.state`) | non |
 
-Hors périmètre : `macro-import-desck.js`, macros ETU et West Marches, modules autonomes (swade-vehicle, swade-chase, swade-clash, ETU-relations, swade-tweaks).
+Hors périmètre : `macro-import-desck.js`, macros ETU et West Marches, modules autonomes (swade-vehicle, swade-chase, swade-clash, ETU-relations, swade-tweaks). Les macros West Marches (boutique, temps libre, butin d'expédition, coût de la vie) ont leur propre module frère : `swade-arnok-westmarches` (alias `SAW`, dépôt `Torgan-net/swade-arnok-westmarches`, v0.1.0 publiée le 16/12/2026).
 
 ## Architecture
 
@@ -93,7 +93,8 @@ Côté Foundry : le manifeste n'est relu qu'au **démarrage du serveur** → red
   - `vision` : couleur « magnésium » `#e52424` conservée, à confirmer ; dépend de SUCC pour l'effet torche.
   - `combat-de-masse` : l'état est stocké sous l'id du module, les anciens combats ne sont pas repris ; socketlib requis pour cette seule macro.
   - `voyage` : l'image est partagée aux joueurs (`shareImage`) sauf en mode discret.
-- Ouvert : export statblock (absent du dépôt) et butin d'expédition (`West Marches/macro-reward.js`) — à inclure ou non.
+- Ouvert : export statblock (absent du dépôt) — à inclure ou non.
+- Tranché le 16/12/2026 : le butin d'expédition (`West Marches/macro-reward.js`) **n'entre pas dans SAM** ; il est repris dans `swade-arnok-westmarches` (`SAW.run("butin")`).
 - À faire à part : un futur module des macros **ETU**, qui corrigera l'échelle de réaction d'ETU-relations (« Récalcitrant » manquant, « Amical » et « Coopératif » inversés) en convertissant les relations déjà enregistrées pour que chaque PNJ garde le même libellé.
 - Idées proposées, non décidées : `.gitignore` (`node_modules/`, `*.zip`), section « Publier une version » dans un README.
 
