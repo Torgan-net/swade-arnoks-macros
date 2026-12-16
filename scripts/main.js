@@ -1,0 +1,24 @@
+import { ID } from "./constants.js";
+import { createApi } from "./api.js";
+import { startCompteur } from "./services/compteur.js";
+import { initCombatDeMasse } from "./services/combat-de-masse.js";
+import { autoInstall } from "./services/auto-install.js";
+
+Hooks.once("init", () => {
+  const api = createApi();
+  game.modules.get(ID).api = api;
+  globalThis.SAM = api;
+  game.settings.register(ID, "installedVersion", { scope: "world", config: false, type: String, default: "" });
+});
+
+// Les relais socket du combat de masse doivent exister chez tous les clients dès le chargement.
+Hooks.once("socketlib.ready", initCombatDeMasse);
+
+Hooks.once("ready", () => {
+  // Deux compteurs actifs se marcheraient dessus (même fenêtre, mêmes données).
+  if (game.modules.get("swrc-compteur-rounds")?.active) {
+    ui.notifications.warn("SAM : désactive le module swrc-compteur-rounds, remplacé par SAM.");
+  } else startCompteur().catch((err) => console.error("SAM | compteur de rounds", err));
+  autoInstall().catch((err) => console.error("SAM | installation automatique", err));
+  Hooks.callAll(`${ID}.ready`, game.modules.get(ID).api);
+});

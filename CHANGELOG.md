@@ -1,0 +1,58 @@
+# Changelog
+
+## 0.12.0 — 16/12/2026
+- `combat-de-masse` : le panneau passe en ApplicationV2 (rendu du HTML dans un conteneur neuf à chaque affichage, écouteurs rattachés à chaque rendu). Plus de jQuery (petit utilitaire DOM natif), plus de Dialog V1, plus d'`Application` V1 : plus aucune API dépréciée dans le module.
+- Autres reliquats retirés : `Dialog.confirm` (compteur de rounds) et `render(true)` (export Markdown, voyage).
+- Les boutons du panneau utilisent `data-mc-action` pour ne pas croiser le système d'actions natif d'ApplicationV2.
+
+## 0.11.0 — 16/12/2026
+- `combat-de-masse` : reprise de la macro Combats de masse 2.12.0 (interface, jets, moral, fin de combat inchangés).
+- Règles d'état (mise en place, Stratégie, Moral, fin de combat, table des Effets) isolées dans `scripts/rules/combat-de-masse.js` et testées.
+- Les relais socketlib sont enregistrés une seule fois au chargement du module, chez tous les clients : plus de macro à « charger » côté joueur avant de recevoir une demande de jet, plus de code de rechargement à chaud.
+- Les macros ouvertes aux joueurs (compteur, export Markdown, chute, déviation, vision, combats de masse) sont créées avec le droit Observateur par défaut ; les macros déjà créées ne sont pas modifiées.
+- socketlib passe en module recommandé (obligatoire pour cette seule macro).
+- L'état du combat est enregistré sous l'identifiant du module : un combat en cours dans l'ancienne macro n'est pas repris.
+
+## 0.10.0 — 16/12/2026
+- `conflits-sociaux` : reprise de macro-conflits-sociaux (Dialog V1 → DialogV2). Règles isolées et testées (influence, seuil minimum 4, échec critique, résultat final). Compétences détectées par `swid` puis par nom, libellés français.
+
+## 0.9.0 — 15/12/2026
+- `taches-dramatiques` : reprise de Dramatic Task Planner 1.0.1 (DialogV2). Barème isolé et testé. Corrections : « Scène par joueur » fonctionne aussi sans Challenge Tracker, libellés entièrement en français, rendu enrichi via l'API v14, Challenge Tracker absent toléré.
+
+## 0.8.0 — 15/12/2026
+- `voyage` : reprise de Travel Calculator 3.1.0 (DialogV2). Distance contrôlée (virgule acceptée, texte refusé), images des 12 transports dans `assets/images/voyage/`, l'image est partagée avec les joueurs hors mode discret. Calcul isolé et testé.
+
+## 0.7.1 — 15/12/2026
+- `reaction` : deux jetons. Le jeton **ciblé** porte la réaction (tirée au hasard ou fixée) ; le jeton **sélectionné** fait le jet de Persuasion et dépense ses jetons.
+
+## 0.7.0 — 15/12/2026
+- `vision` : reprise de macro-token_vision 5.2.1 (DialogV2). Règles de calcul isolées et testées. Corrections : « Pas de changement » conserve l'état de la vue du jeton (la comparaison `"noChange"` ne correspondait jamais), détection des capacités par `swid` ou par nom (anglais ou français), module SUCC absent signalé au lieu de planter.
+
+## 0.6.0 — 15/12/2026
+- `chute` : reprise de macro-falling_damage 2.2.1 (DialogV2). Corrections : variable `tokenName` inexistante (plongeon), texte « Secoué et " + … » affiché tel quel, espace manquant, `evaluate({ async: false })` obsolète, une seule boîte pour tous les jetons. Règle des blessures corrigée : déjà Secoué, le nouveau Secoué devient une blessure en plus d'une blessure par prouesse (Coriace : pas de blessure due au Secoué).
+- `deviation` : reprise de macro-deviation 2.2.0 (DialogV2) ; le HTML de la boîte (guillemets manquants, sélection par défaut) est corrigé. Images dans `assets/images/`.
+
+## 0.5.1 — 15/12/2026
+- Manifeste : `url`, `manifest`, `download` et `bugs` pointent vers le dépôt GitHub, pour que Foundry propose les mises à jour.
+- Workflow GitHub Actions : un tag `vX.Y.Z` publie la release (`module.json` et `module.zip`).
+
+## 0.5.0 — 15/12/2026
+- `reaction` : reprise de macro-reaction (échelle à 7 niveaux, table 2d6).
+
+## 0.4.1 — 15/12/2026
+- `export-markdown` : la colonne « Équipée » lit `equipStatus` (≥ 2 = Oui), elle affichait toujours « Non ».
+
+## 0.4.0 — 14/12/2026
+- `export-markdown` : reprise de macro-export-markdown-character 1.2.2.
+- Installation automatique des macros par le MJ après chaque mise à jour.
+
+## 0.3.0 — 14/12/2026
+- `compteur-rounds` : reprise de swrc-compteur-rounds 1.2.0, affichage automatique chez les joueurs, réglages et messages conservés. Désactiver swrc-compteur-rounds.
+
+## 0.2.0 — 14/12/2026
+- `gabarit` : « Dégâts/Résistance Gabarit individuel », reprise de macro-degat-gabarit 0.1.0 (nom de fenêtre mis à jour, préférences conservées).
+
+## 0.1.0 — 14/12/2026
+- Squelette du module, `SAM.run`, `SAM.list`, `SAM.installer`.
+- `jetons` : reprise de macro-reset-NPC-Bennies v1.4.
+- Icônes des 12 macros prévues.
