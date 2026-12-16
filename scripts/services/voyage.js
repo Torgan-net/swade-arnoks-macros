@@ -13,12 +13,12 @@ async function ask() {
   return DialogV2.wait({
     window: { title: "Calcul du voyage" },
     content: `
-      <div class="form-group"><label>Distance à parcourir :</label><input type="text" name="distance" required autofocus></div>
+      <div class="form-group"><label style="white-space:nowrap">Distance :</label><input type="text" name="distance" required autofocus></div>
       <div class="form-group"><label>Unité :</label>
         <label><input type="radio" name="unit" value="km" checked> Kilomètres</label>
         <label><input type="radio" name="unit" value="miles"> Miles</label></div>
-      <div class="form-group"><label>Moyen de voyage :</label><select name="method">${options}</select></div>
-      <div class="form-group"><label>Mode discret :</label><input type="checkbox" name="stealthMode"></div>
+      <div class="form-group"><label style="white-space:nowrap">Moyen de voyage :</label><select name="method">${options}</select></div>
+      <div class="form-group"><label style="white-space:nowrap">Mode discret :</label><input type="checkbox" name="stealthMode"></div>
       <p class="notes">En mode discret, l'image du moyen de transport n'est pas montrée aux joueurs.</p>`,
     buttons: [
       {

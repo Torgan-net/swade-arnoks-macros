@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.12.1 — 16/12/2026
+- `voyage` : libellés de la boîte de dialogue sur une seule ligne (« Distance : », fin du retour à la ligne avant les deux-points).
+
 ## 0.12.0 — 16/12/2026
 - `combat-de-masse` : le panneau passe en ApplicationV2 (rendu du HTML dans un conteneur neuf à chaque affichage, écouteurs rattachés à chaque rendu). Plus de jQuery (petit utilitaire DOM natif), plus de Dialog V1, plus d'`Application` V1 : plus aucune API dépréciée dans le module.
 - Autres reliquats retirés : `Dialog.confirm` (compteur de rounds) et `render(true)` (export Markdown, voyage).
