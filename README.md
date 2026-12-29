@@ -139,6 +139,8 @@ Prépare une **tâche dramatique** : indiquez le nombre de joueurs et la difficu
 | Difficile | 6 par joueur | 4 |
 | Complexe | 8 par joueur | 5 |
 
+L'option **Échec global sur complication**, cochée par défaut, ajoute au message la règle suivante : avec un Trèfle à l'initiative, le jet subit -2 et, s'il échoue, la scène s'achève sur un échec global. Le MJ applique le -2 ; en cas d'échec, il clique sur le bouton **Échec global** du message, confirme, et l'échec est annoncé à toute la table. La fenêtre de Challenge Tracker reste ouverte.
+
 On peut aussi fixer sur mesure le nombre de jetons et de rounds, ou préparer **une scène par joueur**. Le résultat est posté dans le chat ; avec **Challenge Tracker**, les jetons de tâche (et éventuellement les rounds) s'affichent dans une fenêtre de suivi.
 
 ### Conflit social

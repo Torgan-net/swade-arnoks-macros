@@ -22,6 +22,28 @@ test("une scène par joueur : noms utilisés si autant de cibles que de joueurs"
   assert.deepEqual(anonymous.map((e) => e.name), [null, null, null]);
 });
 
+test("service : règle de complication dans le message seulement si l'option est cochée", async () => {
+  installStubs();
+  const messages = [];
+  let form = "", complication = true;
+  game.user.targets = new Set();
+  game.modules = { get: () => ({ active: false }) };
+  globalThis.ChatMessage = { create: async (d) => messages.push(d), getWhisperRecipients: () => ["gm1"] };
+  globalThis.foundry = { applications: {
+    ux: { TextEditor: { implementation: { enrichHTML: async (s) => s } } },
+    api: { DialogV2: { wait: async ({ content }) => { form = content; return { players: 2, difficulty: "difficult", customTokens: 0, customTurns: 0, complication }; } } }
+  } };
+  const { tachesDramatiques } = await import("../../scripts/services/taches-dramatiques.js");
+  await tachesDramatiques();
+  assert.match(form, /name="complication" checked/);
+  assert.match(messages[0].content, /Trèfle.*-2.*échec global/);
+  assert.match(messages[0].content, /<button type="button" data-sam-echec="0">/);
+  assert.deepEqual(messages[0].flags["swade-arnoks-macros"].scenes, [null]);
+  complication = false;
+  await tachesDramatiques();
+  assert.doesNotMatch(messages[1].content, /Trèfle|data-sam-echec/);
+});
+
 test("service : message chuchoté au MJ, Challenge Tracker ouvert si actif", async () => {
   installStubs();
   const messages = [], opened = [];
@@ -40,4 +62,48 @@ test("service : message chuchoté au MJ, Challenge Tracker ouvert si actif", asy
   assert.deepEqual(messages[0].whisper, ["gm1"]);
   assert.match(messages[0].content, /<b>Ana<\/b>/);
   assert.deepEqual(opened.map((o) => [o.title, o.outerTotal, o.innerTotal]), [["Scène dramatique pour Ana", 6, 4], ["Scène dramatique pour Bo", 6, 4]]);
+});
+
+// Faux message et faux bouton, tels que les voit le hook renderChatMessageHTML.
+function fakeChat({ isGM = true, confirmed = true } = {}) {
+  installStubs({ isGM });
+  const created = [], flags = { scenes: ["Ana", null] };
+  globalThis.ChatMessage = { create: async (d) => created.push(d) };
+  globalThis.foundry = { applications: { api: { DialogV2: { confirm: async () => confirmed } } } };
+  const message = { getFlag: (scope, key) => flags[key], setFlag: async (scope, key, value) => (flags[key] = value) };
+  const render = () => {
+    const buttons = [0, 1].map((i) => ({ dataset: { samEchec: String(i) }, disabled: false, addEventListener(type, f) { this.click = f; } }));
+    return { buttons, html: { querySelectorAll: () => buttons } };
+  };
+  return { created, flags, message, render };
+}
+
+test("bouton « Échec global » : annonce publique une seule fois, puis désactivé", async () => {
+  const { bindEchecGlobal } = await import("../../scripts/services/taches-dramatiques.js");
+  const { created, flags, message, render } = fakeChat();
+  const { buttons, html } = render();
+  bindEchecGlobal(message, html);
+  await buttons[0].click();
+  await buttons[0].click();
+  assert.equal(created.length, 1);
+  assert.match(created[0].content, /<b>Ana<\/b>.*échec global/);
+  assert.equal(created[0].whisper, undefined);
+  assert.deepEqual(flags.failed, [0]);
+  const again = render();
+  bindEchecGlobal(message, again.html);
+  assert.deepEqual(again.buttons.map((b) => b.disabled), [true, false]);
+});
+
+test("bouton « Échec global » : rien sans confirmation ni pour un joueur", async () => {
+  const { bindEchecGlobal } = await import("../../scripts/services/taches-dramatiques.js");
+  const refused = fakeChat({ confirmed: false });
+  const first = refused.render();
+  bindEchecGlobal(refused.message, first.html);
+  await first.buttons[1].click();
+  assert.equal(refused.created.length, 0);
+  assert.equal(first.buttons[1].disabled, false);
+  const player = fakeChat({ isGM: false });
+  const second = player.render();
+  bindEchecGlobal(player.message, second.html);
+  assert.equal(second.buttons[0].click, undefined);
 });

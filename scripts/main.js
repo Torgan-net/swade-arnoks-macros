@@ -3,6 +3,7 @@ import { createApi } from "./api.js";
 import { startCompteur } from "./services/compteur.js";
 import { registerCombatSocket, initCombatDeMasse } from "./services/combat-de-masse.js";
 import { autoInstall } from "./services/auto-install.js";
+import { bindEchecGlobal } from "./services/taches-dramatiques.js";
 
 Hooks.once("init", () => {
   const api = createApi();
@@ -13,6 +14,9 @@ Hooks.once("init", () => {
 
 // Les relais socket du combat de masse doivent exister chez tous les clients dès le chargement.
 Hooks.once("socketlib.ready", registerCombatSocket);
+
+// Bouton « Échec global » de la scène dramatique, y compris sur les messages déjà dans le chat.
+Hooks.on("renderChatMessageHTML", bindEchecGlobal);
 
 Hooks.once("ready", () => {
   initCombatDeMasse();

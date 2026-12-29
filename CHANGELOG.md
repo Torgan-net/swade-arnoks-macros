@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.13.0 — 29/12/2026
+- `taches-dramatiques` : option « Échec global sur complication (Trèfle) », cochée par défaut, qui rappelle la règle (-2 au jet, échec global si le jet échoue) dans le message au MJ et y ajoute un bouton « Échec global » par scène. Après confirmation, il annonce l'échec à toute la table.
+
 ## 0.12.4 — 16/12/2026
 - `conflits-sociaux` : libellés de la boîte de dialogue sur une seule ligne (retour à la ligne interdit, fenêtre élargie à 480 px).
 
