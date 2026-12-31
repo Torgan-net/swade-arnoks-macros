@@ -36,7 +36,8 @@ Pour recréer les macros à la main (par exemple après en avoir supprimé une),
 | [Réinitialisation des jetons](#réinitialisation-des-jetons) | MJ | Remet au maximum les Jetons des PNJ Jokers |
 | [Dégâts/Résistance Gabarit individuel](#dégâtsrésistance-gabarit-individuel) | MJ | Dégâts ou jet de résistance pour tous les jetons sous un gabarit |
 | [Compteur de rounds](#compteur-de-rounds) | MJ, joueurs | Compte les rounds hors combat, avec messages programmés |
-| [Export Markdown (PJ)](#export-markdown-pj) | MJ, joueurs | Copie la fiche d'un PJ en texte Markdown |
+| [Export Markdown (PJ, PNJ)](#export-markdown-pj-pnj) | MJ, joueurs | Copie la fiche d'un PJ ou d'un PNJ en texte Markdown |
+| [PJ ↔ PNJ](#pj--pnj) | MJ | Transforme un PJ en PNJ et inversement |
 | [Réaction & Persuasion](#réaction--persuasion) | MJ | Réaction initiale d'un PNJ, puis jet de Persuasion |
 | [Dégâts de chute](#dégâts-de-chute) | MJ, joueurs | Calcule et applique les dégâts d'une chute |
 | [Déviation](#déviation) | MJ, joueurs | Direction et distance de déviation d'un gabarit |
@@ -76,15 +77,27 @@ Un compteur de rounds **hors combat** (exploration, rituel, poursuite à pied, c
 
 Ce compteur remplace le module `swrc-compteur-rounds`, à désactiver.
 
-### Export Markdown (PJ)
+### Export Markdown (PJ, PNJ)
 
-Copie la fiche d'un PJ dans le presse-papiers, en texte Markdown, pour la coller dans Discord, un wiki, Obsidian…
+Copie la fiche d'un PJ ou d'un PNJ dans le presse-papiers, en texte Markdown, pour la coller dans Discord, un wiki, Obsidian…
 
-1. Sélectionnez le jeton du PJ (sinon, la macro propose les PJ que vous possédez).
+1. Sélectionnez ou ciblez le jeton (sinon, la macro propose les PJ et PNJ que vous possédez).
 2. Choisissez les options : avec ou sans la description des Atouts, Handicaps et Pouvoirs ; format **standard** (avec tableaux) ou **compatible Discord** (listes à puces, sans tableaux).
 3. Le texte est copié. Si le navigateur bloque la copie, le texte s'affiche sélectionné : faites Ctrl+C.
 
-Seuls les Personnages Joueurs peuvent être exportés pour l'instant.
+Un PNJ n'est exportable que par son propriétaire (le MJ, ou un joueur pour un allié qu'il contrôle). Les véhicules ne sont pas exportables.
+
+### PJ ↔ PNJ
+
+Transforme un PJ en PNJ (personnage d'un joueur absent ou parti) ou un PNJ en PJ (allié repris par un joueur). La fiche est conservée : attributs, compétences, objets et biographie.
+
+1. Sélectionnez un ou plusieurs jetons (sinon, la macro propose la liste des PJ et PNJ).
+2. Pour un PJ, choisissez s'il devient un PNJ **Joker** (coché par défaut) ou un Extra.
+3. Validez avec « Transformer ».
+
+- Un **Extra** passe à 0 Blessure et 0 Jeton au maximum ; les anciennes valeurs reviennent s'il redevient PJ.
+- Un PNJ devenu PJ reçoit au moins 3 Blessures et 3 Jetons au maximum, et son jeton type devient lié et amical. Les jetons déjà posés ne sont pas modifiés.
+- Les droits des joueurs ne changent pas : attribuez la propriété de la fiche vous-même.
 
 ### Réaction & Persuasion
 

@@ -28,7 +28,7 @@ async function ask() {
           return { distanceText: f.distance.value, unit: f.unit.value, method: f.method.value, stealthMode: f.stealthMode.checked };
         }
       },
-      { action: "cancel", label: "Annuler", callback: () => null }
+      { action: "cancel", label: "Annuler", callback: () => false }
     ],
     rejectClose: false
   });

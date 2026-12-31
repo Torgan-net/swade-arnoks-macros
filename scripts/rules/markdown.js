@@ -69,6 +69,13 @@ export function deepFindByKeyPattern(obj, pattern, maxDepth = 4, path = "") {
   return null;
 }
 
+// PJ : toujours exportable. PNJ : seulement par son propriétaire, pour qu'un
+// joueur ne puisse pas lire la fiche d'un adversaire en le ciblant.
+export function canExport(actor) {
+  if (actor?.type === "character") return true;
+  return actor?.type === "npc" && !!actor.isOwner;
+}
+
 // Rendu générique d'un tableau : vrai tableau Markdown en mode
 // "standard", liste à puces en mode "discord" (Discord ne rend pas
 // les tableaux Markdown à base de pipes).

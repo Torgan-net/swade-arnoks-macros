@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.15.1 — 31/12/2026
+- Correction des boutons « Annuler » (export Markdown, chute, vision, voyage, scène dramatique, conflit social) : la macro continuait comme si la fenêtre avait été validée.
+- `conflits-sociaux` : « Ne pas relancer » pouvait dépenser un Jeton du MJ.
+
+## 0.15.0 — 31/12/2026
+- Nouvelle macro « PJ ↔ PNJ » (MJ) : transforme les jetons sélectionnés, ou un personnage choisi dans la liste, sans recréer la fiche. Un PJ devient PNJ Joker ou Extra ; les maximums de Blessures et de Jetons d'un Extra sont rendus au retour en PJ.
+
+## 0.14.0 — 31/12/2026
+- `export-markdown` : les PNJ sont exportables, par le MJ ou par le joueur qui les possède. La liste de choix sépare PJ et PNJ. Fiche PNJ : rang masqué s'il n'est pas renseigné, Jetons et Conviction réservés aux Jokers, argent nul masqué. La ligne « Joueur (Wild Card) » devient « Joker ».
+- La macro s'appelle désormais « Export Markdown (PJ, PNJ) ».
+
 ## 0.13.0 — 29/12/2026
 - `taches-dramatiques` : option « Échec global sur complication (Trèfle) », cochée par défaut, qui rappelle la règle (-2 au jet, échec global si le jet échoue) dans le message au MJ et y ajoute un bouton « Échec global » par scène. Après confirmation, il annonce l'échec à toute la table.
 

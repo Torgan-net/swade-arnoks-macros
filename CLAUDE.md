@@ -18,14 +18,15 @@ game.modules.get("swade-arnoks-macros")?.api.run("<clé>");
 `api.run(clé, options)`, `api.list()`, `api.installer()` (alias `SAM.installer()`). Détails dans `API.md`.
 Au hook `ready`, seul le MJ actif lance `autoInstall()` : il crée ou met à jour les macros (dossier « SWADE Arnok's Macros », icône `assets/icons/<clé>.svg`) quand la version a changé (réglage monde `installedVersion`). Les macros `gm: false` reçoivent `ownership: { default: 2 }`.
 
-## Les 12 macros (`scripts/registry.js`)
+## Les 13 macros (`scripts/registry.js`)
 
 | Clé | Nom affiché | MJ seul |
 |---|---|---|
 | `jetons` | Réinitialisation des jetons | oui |
 | `gabarit` | Dégâts/Résistance Gabarit individuel | oui |
 | `compteur-rounds` | Compteur de rounds (remplace le module `swrc-compteur-rounds`) | non |
-| `export-markdown` | Export Markdown (PJ) | non |
+| `export-markdown` | Export Markdown (PJ, PNJ) | non |
+| `bascule-pj-pnj` | PJ ↔ PNJ | oui |
 | `reaction` | Réaction & Persuasion (deux jetons : cible = porte la réaction, jeton sélectionné = jet de Persuasion) | oui |
 | `chute` | Dégâts de chute | non |
 | `deviation` | Déviation | non |
@@ -44,7 +45,7 @@ Hors périmètre : `macro-import-desck.js`, macros ETU et West Marches, modules 
 - `scripts/rules/` : **règles pures**, aucune référence à `game`, `foundry`, `ui`, `CONFIG`, `Hooks`. Une règle de jeu = une fonction pure testée.
 - `scripts/services/` : accès Foundry (acteurs, flags, chat, dialogues, sockets). Ils lisent les documents, appellent les règles, écrivent. `dom.js` fournit `nativeDom(root)` (remplace jQuery).
 - Interfaces : **DialogV2** et **ApplicationV2** uniquement (`foundry.applications.api.*`). Aucune API V1 ni dépréciée (pas de `Dialog`, pas de `renderChatMessage`, pas de `mode` numérique d'effet).
-- `assets/icons/*.svg` (12 icônes), `assets/images/` (dont `voyage/*.webp`).
+- `assets/icons/*.svg` (13 icônes), `assets/images/` (dont `voyage/*.webp`).
 
 ## Conventions du projet
 

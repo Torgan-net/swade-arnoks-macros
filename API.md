@@ -1,4 +1,4 @@
-# API de SAM (v0.13.0)
+# API de SAM (v0.15.1)
 
 `game.modules.get("swade-arnoks-macros").api`, alias `SAM`. Hook : `swade-arnoks-macros.ready`.
 
@@ -7,7 +7,8 @@
 | `SAM.run("jetons")` | Remet au max les Jetons des PNJ Jokers et des PJ non attitrés (MJ) |
 | `SAM.run("gabarit")` | Dégâts ou jet de résistance sur les jetons sélectionnés ou les régions sélectionnées (MJ) |
 | `SAM.run("compteur-rounds")` | MJ : ouvre ou ferme le compteur ; joueur : réaffiche la vue |
-| `SAM.run("export-markdown")` | Copie la fiche d'un PJ en Markdown (standard ou Discord) |
+| `SAM.run("bascule-pj-pnj")` | Transforme un PJ en PNJ et inversement (MJ) |
+| `SAM.run("export-markdown")` | Copie la fiche d'un PJ ou d'un PNJ en Markdown (standard ou Discord) |
 | `SAM.run("reaction")` | Réaction & Persuasion : le jeton ciblé porte la réaction, le jeton sélectionné fait le jet de Persuasion (MJ) |
 | `SAM.run("chute")` | Dégâts de chute des jetons sélectionnés ou ciblés |
 | `SAM.run("deviation", { weapontype, range })` | Déviation d'un gabarit ; options facultatives : `weapontype` (`thrown`, `projectile`) et `range` (`short`, `medium`, `long`, `extreme`) |

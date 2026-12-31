@@ -43,3 +43,29 @@ test("fiche standard : armure équipStatus 3 → Oui", () => {
   assert.match(md, /\| Casque \| 3 \| Oui \|/);
   assert.match(md, /\| Dague \| d4 \| — \| — \| — \| Non \|/);
 });
+
+test("export : PJ accepté, PNJ seulement pour son propriétaire, véhicule refusé", async () => {
+  const { canExport } = await import("../../scripts/rules/markdown.js");
+  assert.equal(canExport({ type: "character", isOwner: false }), true);
+  assert.equal(canExport({ type: "npc", isOwner: true }), true);
+  assert.equal(canExport({ type: "npc", isOwner: false }), false);
+  assert.equal(canExport({ type: "vehicle", isOwner: true }), false);
+  assert.equal(canExport(null), false);
+});
+
+test("fiche PNJ Extra : ni rang, ni Jetons, ni Conviction, ni argent nul", () => {
+  const actor = { type: "npc", name: "Gobelin", items: [], system: { wildcard: false, advances: { value: 0 }, bennies: { value: 0, max: 0 }, conviction: { value: 0 }, details: { currency: 0 } } };
+  const md = buildMarkdown(actor, { includeDetails: false, flavor: "standard" });
+  assert.match(md, /\*\*Joker :\*\* Non/);
+  assert.doesNotMatch(md, /Rang|Jetons|Conviction|Argent|Équipement/);
+});
+
+test("fiche PNJ Joker : Jetons, Conviction et rang renseigné conservés", () => {
+  const actor = { type: "npc", name: "Baron", items: [], system: { wildcard: true, advances: { value: 0, rank: "Vétéran" }, bennies: { value: 2, max: 2 }, conviction: { value: 1 }, details: { currency: 50 } } };
+  const md = buildMarkdown(actor, { includeDetails: false, flavor: "standard" });
+  assert.match(md, /\*\*Joker :\*\* Oui/);
+  assert.match(md, /\*\*Rang :\*\* Vétéran/);
+  assert.match(md, /\*\*Jetons :\*\* 2 \/ 2/);
+  assert.match(md, /\*\*Conviction :\*\* 1/);
+  assert.match(md, /\*\*Argent :\*\* 50/);
+});

@@ -66,11 +66,11 @@ async function chooseBennySource(title, description, sources) {
     content: `<p>${description}</p>`,
     buttons: [
       ...usable.map((s) => ({ action: s.key, label: `${s.label} (${s.count})`, callback: () => s.key })),
-      { action: "none", label: "Ne pas relancer", default: true, callback: () => null }
+      { action: "none", label: "Ne pas relancer", default: true, callback: () => false }
     ],
     rejectClose: false
   });
-  return choice ?? null;
+  return choice || null;
 }
 
 const roundBox = (html) => `<div style="border:1px solid #444;border-radius:10px;padding:10px;margin:8px 0;background:rgba(0,0,0,0.03);">${html}</div>`;
@@ -99,7 +99,7 @@ async function ask(pjName, pnjName) {
           return { skillPJ: f.skillPJ.value, skillPNJ: f.skillPNJ.value, mode: f.mode.value, rounds: Math.max(1, parseInt(f.rounds.value) || 1) };
         }
       },
-      { action: "cancel", label: "Annuler", callback: () => null }
+      { action: "cancel", label: "Annuler", callback: () => false }
     ],
     rejectClose: false
   });

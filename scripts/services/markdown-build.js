@@ -1,4 +1,4 @@
-/** Construit le Markdown d'une fiche de PJ. */
+/** Construit le Markdown d'une fiche de PJ ou de PNJ. */
 import { cleanCompendiumRefs, firstDefined, findNamedModifiers, firstNonZeroMod, deepFindByKeyPattern, renderTableOrList, isEquipped } from "../rules/markdown.js";
 
 const gp = (obj, path) => foundry.utils.getProperty(obj, path);
@@ -21,6 +21,7 @@ function stripHtml(html) {
 
 export function buildMarkdown(actor, { includeDetails, flavor }) {
   const sys = actor.system;
+  const isNpc = actor.type === "npc";
 
   // ------------------------------------------------------------
   // Attributs / rangs / dés
@@ -62,11 +63,14 @@ export function buildMarkdown(actor, { includeDetails, flavor }) {
   const storedRank = gp(sys, "details.rank") || gp(sys, "advances.rank");
   const rank = storedRank || rankFromAdvances(advancesCount);
   const wildcard = sys.wildcard ? "Oui" : "Non";
+  // Un PNJ n'a souvent ni rang ni avancements ; un Extra n'a ni Jetons ni Conviction.
+  const showRank = !isNpc || !!storedRank || advancesCount > 0;
+  const showBennies = !isNpc || !!sys.wildcard;
 
   if (archetype) md += `**Archétype :** ${archetype}  \n`;
   if (speciesName) md += `**Ascendance :** ${speciesName}  \n`;
-  md += `**Rang :** ${rank} (${advancesCount} avancement${advancesCount > 1 ? "s" : ""})  \n`;
-  md += `**Joueur (Wild Card) :** ${wildcard}\n\n`;
+  if (showRank) md += `**Rang :** ${rank} (${advancesCount} avancement${advancesCount > 1 ? "s" : ""})  \n`;
+  md += `**Joker :** ${wildcard}\n\n`;
 
   // ------------------------------------------------------------
   // Attributs
@@ -110,10 +114,10 @@ export function buildMarkdown(actor, { includeDetails, flavor }) {
 
   md += `- **Parade :** ${parry}\n`;
   md += `- **Résistance :** ${toughness}${armorTough ? ` (${armorTough})` : ""}\n`;
-  md += `- **Jetons :** ${bennies} / ${beniesMax}\n`;
+  if (showBennies) md += `- **Jetons :** ${bennies} / ${beniesMax}\n`;
   md += `- **Blessures :** ${wounds} / ${woundsMax}\n`;
   md += `- **Fatigue :** ${fatigue} / ${fatigueMax}\n`;
-  if (conviction !== undefined) md += `- **Conviction :** ${conviction}\n`;
+  if (showBennies && conviction !== undefined) md += `- **Conviction :** ${conviction}\n`;
 
   const paceGround = firstDefined(
     gp(sys, "pace.ground"), gp(sys, "pace.default"),
@@ -359,7 +363,8 @@ export function buildMarkdown(actor, { includeDetails, flavor }) {
     }
   }
 
-  const money = gp(sys, "details.currency");
+  const currency = gp(sys, "details.currency");
+  const money = isNpc && !Number(currency) ? undefined : currency;
 
   // ------------------------------------------------------------
   // Équipement

@@ -84,7 +84,7 @@ export async function vision({ condition = false } = {}) {
           };
         }
       },
-      { action: "cancel", label: "Annuler", callback: () => null }
+      { action: "cancel", label: "Annuler", callback: () => false }
     ],
     rejectClose: false
   });

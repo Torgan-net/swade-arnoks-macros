@@ -1,4 +1,5 @@
-/** Export d'une fiche de PJ : choix de l'acteur, options, copie dans le presse-papiers. */
+/** Export d'une fiche de PJ ou de PNJ : choix de l'acteur, options, copie dans le presse-papiers. */
+import { canExport } from "../rules/markdown.js";
 import { buildMarkdown } from "./markdown-build.js";
 
 async function copyToClipboard(text) {
@@ -39,7 +40,7 @@ export async function exportMarkdown() {
   const { DialogV2 } = foundry.applications.api;
 
   // ------------------------------------------------------------
-  // 1. Sélection de l'acteur (PJ uniquement)
+  // 1. Sélection de l'acteur (PJ, ou PNJ que l'on possède)
   // ------------------------------------------------------------
   let actor = null;
 
@@ -51,22 +52,26 @@ export async function exportMarkdown() {
     actor = game.user.character;
   }
 
-  if (actor && actor.type !== "character") {
-    ui.notifications.warn(
-      `${actor.name} est un(e) ${actor.type}. Cette macro n'exporte pour le moment que des Personnages Joueurs.`
-    );
+  if (actor && !canExport(actor)) {
+    ui.notifications.warn(`Vous ne pouvez pas exporter ${actor.name} : seuls les PJ et les PNJ que vous possédez sont exportables.`);
     actor = null;
   }
 
   if (!actor) {
-    const owned = game.actors.filter(a => a.isOwner && a.type === "character");
+    const owned = game.actors.filter(a => a.isOwner && canExport(a))
+      .sort((a, b) => a.name.localeCompare(b.name));
     if (owned.length === 0) {
-      ui.notifications.error("Aucun Personnage Joueur trouvé. Sélectionnez un token de PJ ou possédez un acteur de type personnage.");
+      ui.notifications.error("Aucun PJ ni PNJ exportable. Sélectionnez un jeton ou possédez l'acteur.");
       return;
     }
-    const options = owned.map(a => `<option value="${a.id}">${a.name}</option>`).join("");
+    const group = (label, type) => {
+      const options = owned.filter(a => a.type === type)
+        .map(a => `<option value="${a.id}">${a.name}</option>`).join("");
+      return options ? `<optgroup label="${label}">${options}</optgroup>` : "";
+    };
+    const options = group("Personnages Joueurs", "character") + group("PNJ", "npc");
     actor = await DialogV2.wait({
-      window: { title: "Choisir un Personnage Joueur" },
+      window: { title: "Choisir un personnage" },
       content: `<div class="form-group"><label>Personnage :</label><select name="actor-select">${options}</select></div>`,
       buttons: [
         {
@@ -84,11 +89,6 @@ export async function exportMarkdown() {
   }
 
   if (!actor) return;
-
-  if (actor.type !== "character") {
-    ui.notifications.error("Cette macro n'exporte que des Personnages Joueurs (PJ) pour le moment.");
-    return;
-  }
 
   // ------------------------------------------------------------
   // 2. Options d'export
@@ -124,7 +124,7 @@ export async function exportMarkdown() {
       {
         action: "cancel",
         label: "Annuler",
-        callback: () => null
+        callback: () => false
       }
     ],
     rejectClose: false

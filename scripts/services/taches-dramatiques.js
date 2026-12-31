@@ -51,7 +51,7 @@ export async function tachesDramatiques() {
           };
         }
       },
-      { action: "cancel", label: "Annuler", callback: () => null }
+      { action: "cancel", label: "Annuler", callback: () => false }
     ],
     rejectClose: false
   });

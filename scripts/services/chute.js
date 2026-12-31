@@ -40,7 +40,7 @@ async function ask(tokens) {
           water: button.form.elements[`water-${t.id}`].value
         }))
       },
-      { action: "cancel", label: "Annuler", callback: () => null }
+      { action: "cancel", label: "Annuler", callback: () => false }
     ],
     rejectClose: false
   });
