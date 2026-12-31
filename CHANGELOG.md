@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.15.2 — 31/12/2026
+- `bascule-pj-pnj` : pour un Extra dont le jeton n'est pas lié, la fenêtre demande s'il faut le dupliquer (coché par défaut). Les autres jetons restent alors des Extras, et le jeton sélectionné est rattaché au nouveau PJ.
+
 ## 0.15.1 — 31/12/2026
 - Correction des boutons « Annuler » (export Markdown, chute, vision, voyage, scène dramatique, conflit social) : la macro continuait comme si la fenêtre avait été validée.
 - `conflits-sociaux` : « Ne pas relancer » pouvait dépenser un Jeton du MJ.

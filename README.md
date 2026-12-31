@@ -93,8 +93,10 @@ Transforme un PJ en PNJ (personnage d'un joueur absent ou parti) ou un PNJ en PJ
 
 1. Sélectionnez un ou plusieurs jetons (sinon, la macro propose la liste des PJ et PNJ).
 2. Pour un PJ, choisissez s'il devient un PNJ **Joker** (coché par défaut) ou un Extra.
-3. Validez avec « Transformer ».
+3. Pour un Extra dont le jeton n'est pas lié (un garde parmi d'autres), la macro demande s'il faut le **dupliquer** (coché par défaut).
+4. Validez avec « Transformer ».
 
+- Avec la duplication, le jeton sélectionné est rattaché au nouveau PJ ; l'original et ses autres jetons restent des Extras. Sans elle, l'acteur du répertoire devient PJ, avec tous ses jetons.
 - Un **Extra** passe à 0 Blessure et 0 Jeton au maximum ; les anciennes valeurs reviennent s'il redevient PJ.
 - Un PNJ devenu PJ reçoit au moins 3 Blessures et 3 Jetons au maximum, et son jeton type devient lié et amical. Les jetons déjà posés ne sont pas modifiés.
 - Les droits des joueurs ne changent pas : attribuez la propriété de la fiche vous-même.

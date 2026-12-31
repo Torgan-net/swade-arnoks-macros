@@ -4,6 +4,11 @@
  */
 const FRIENDLY = 1; // CONST.TOKEN_DISPOSITIONS.FRIENDLY
 
+/** Un Extra dont le jeton n'est pas lié représente souvent tout un groupe : on le copie avant d'en faire un PJ. */
+export function needsCopy(type, system, linked) {
+  return type === "npc" && !system?.wildcard && !linked;
+}
+
 /** Renvoie { type, system, saved?, prototypeToken? }, ou null si le type ne se bascule pas. */
 export function planSwitch(type, source, { joker = true, saved = null } = {}) {
   const system = structuredClone(source);

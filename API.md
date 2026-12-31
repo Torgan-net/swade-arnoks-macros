@@ -1,4 +1,4 @@
-# API de SAM (v0.15.1)
+# API de SAM (v0.15.2)
 
 `game.modules.get("swade-arnoks-macros").api`, alias `SAM`. Hook : `swade-arnoks-macros.ready`.
 
